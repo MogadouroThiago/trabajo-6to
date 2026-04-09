@@ -1,0 +1,124 @@
+/* Paleta de colores y fuentes */
+body {
+  font-family: "Georgia", serif;
+  background-color: #fff5f7;
+  color: #4a4a4a;
+  margin: 0;
+  line-height: 1.6;
+}
+
+header {
+  background-color: #ffb7c5;
+  color: white;
+  padding: 2rem 0;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+nav ul {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  list-style: none;
+  padding: 1rem 0;
+}
+
+nav a {
+  text-decoration: none;
+  color: #d63384;
+  font-weight: bold;
+  transition: color 0.3s;
+}
+
+nav a:hover {
+  color: #a0205a;
+}
+
+/* Flexbox para las Tarjetas de Momentos */
+.flex-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.card {
+  background: white;
+  border-left: 5px solid #ff4d6d;
+  border-radius: 15px;
+  box-shadow: 0 8px 15px rgba(255, 77, 109, 0.1);
+  padding: 25px;
+  flex: 1 1 300px;
+  max-width: 450px;
+  transition: transform 0.4s;
+}
+
+.card:hover {
+  transform: scale(1.03);
+}
+
+h2 {
+  text-align: center;
+  color: #ff4d6d;
+  margin-top: 50px;
+}
+
+/* Contenido Multimedia */
+figure {
+  text-align: center;
+  margin: 40px auto;
+}
+
+img {
+  max-width: 90%;
+  border-radius: 20px;
+  border: 3px solid white;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.video-wrapper {
+  display: flex;
+  justify-content: center;
+  padding-bottom: 50px;
+}
+
+footer {
+  background: #ffb7c5;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  font-style: italic;
+}
+.calculadora {
+  background-color: #d63384;
+  padding: 20px;
+  border-radius: 10;
+  box-shadow: 0 0 10px a0205;
+  max-width: 300;
+  margin: auto;
+  text-align: center;
+}
+.calculadora imput {
+  margin: 10px 0;
+  padding: 8px;
+  width: 90%;
+}
+.calculadora button {
+  padding: 10px;
+  width: 95;
+  background-color: ffb7c5;
+  color: #d63384;
+  border: #4a4a4a;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.calculadora button:hover {
+  background-color: #ff4d6d;
+}
+
+#resultado {
+  margin-top: 10px;
+  font-weight: bold;
+}

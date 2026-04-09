@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Para el dueño de mi corazón</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Nuestra Historia en Código</h1>
+      <nav>
+        <ul>
+          <li><a href="#momentos">Momentos</a></li>
+          <li><a href="#razones">Por qué te amo</a></li>
+          <li><a href="#especial">Video Especial</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section id="momentos">
+        <h2>Nuestros Mejores Recuerdos</h2>
+        <div class="flex-container">
+          <article class="card">
+            <h3>El Primer Día</h3>
+            <p>
+              Ese momento donde todo cambió. Todavía recuerdo tu sonrisa y los
+              nervios que sentía al verte por primera vez.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Nuestra Aventura</h3>
+            <p>
+              Cada salida, cada risa y cada momento compartido se ha convertido
+              en mi parte favorita del día.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="razones">
+        <h2>Mil razones para elegirte</h2>
+        <article class="reason-text">
+          <p>
+            Te amo no solo por quien eres, sino por quien soy cuando estoy
+            contigo. Eres mi lugar seguro y mi mayor motivación.
+          </p>
+        </article>
+
+        <figure>
+          <img
+            src="https://img.freepik.com/fotos-premium/pareja-joven-creando-forma-corazon-sus-manos_337595-3957.jpg"
+            alt="Corazón simbólico"
+          />
+          <figcaption>
+            Una imagen que representa lo que siento por ti cada segundo.
+          </figcaption>
+        </figure>
+      </section>
+      <section id="especial">
+        <h2>Una canción para ti</h2>
+        <div class="video-wrapper">
+          <iframe
+            width="560"
+            height="315"
+            src="https://www.youtube.com/embed/p_1Osm5xE5Y?si=bPH-2M4ILWliwT-M"
+            title="YouTube video player"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </section>
+      <section id="calculadora">
+        <article class="tarjeta">
+          <div class="calculadora">
+            <input type="number" id="num1" placeholder="primer numero" />
+            <input type="number" id="num2" placeholder="segundo numero" />
+
+            <button onclick="calcular()">calcular</button>
+
+            <div id="resultado"></div>
+          </div>
+        </article>
+      </section>
+    </main>
+    <script>
+      function calcular() {
+        let num1 = parseFloat(document.getElementById("num1").value);
+        let num2 = parseFloat(document.getElementById("num2").value);
+
+        if (isNaN(num1) || isNaN(num2)) {
+          document.getElementById("resultado").innerHTML =
+            "ingresa ambos numeros";
+          return;
+        }
+
+        let suma = num1 + num2;
+        let resta = num1 - num2;
+        let multiplicacion = num1 * num2;
+        let division =
+          num2 !== 0 ? num1 / num2 : "no se puede dividir por 0 mens@";
+
+        document.getElementById("resultado").innerHTML =
+          "suma: " +
+          suma +
+          "<br>" +
+          "resta: " +
+          resta +
+          "<br>" +
+          "multiplicacion: " +
+          multiplicacion +
+          "<br>" +
+          "division; " +
+          division;
+      }
+    </script>
+    <footer>
+      <p>Hecho con amor infinito &copy; 2026</p>
+    </footer>
+  </body>
+</html>
