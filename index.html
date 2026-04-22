@@ -59,63 +59,67 @@
           </figcaption>
         </figure>
       </section>
-      <section id="especial">
-        <h2>Una canción para ti</h2>
-        <div class="video-wrapper">
-          <iframe
-            width="560"
-            height="315"
-            src="https://www.youtube.com/embed/p_1Osm5xE5Y?si=bPH-2M4ILWliwT-M"
-            title="YouTube video player"
-            frameborder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen
-          ></iframe>
-        </div>
-      </section>
-      <section id="calculadora">
-        <article class="tarjeta">
-          <div class="calculadora">
-            <input type="number" id="num1" placeholder="primer numero" />
-            <input type="number" id="num2" placeholder="segundo numero" />
+      <section class="caja">
+        <h1>Calculadora God</h1>
+        <input type="text" id="pantalla" disabled />
 
-            <button onclick="calcular()">calcular</button>
+        <article>
+          <button onclick="limpiar()">C</button>
+          <button onclick="borrar()">⌫</button>
+          <button onclick="agregar('/')">/</button>
+          <button onclick="agregar('*')">x</button>
+        </article>
 
-            <div id="resultado"></div>
-          </div>
+        <article>
+          <button onclick="agregar('7')">7</button>
+          <button onclick="agregar('8')">8</button>
+          <button onclick="agregar('9')">9</button>
+          <button onclick="agregar('-')">-</button>
+        </article>
+
+        <article>
+          <button onclick="agregar('4')">4</button>
+          <button onclick="agregar('5')">5</button>
+          <button onclick="agregar('6')">6</button>
+          <button onclick="agregar('+')">+</button>
+        </article>
+
+        <article>
+          <button onclick="agregar('1')">1</button>
+          <button onclick="agregar('2')">2</button>
+          <button onclick="agregar('3')">3</button>
+          <button onclick="calcular()">=</button>
+        </article>
+
+        <article>
+          <button onclick="agregar('0')">0</button>
+          <button onclick="agregar('.')">.</button>
         </article>
       </section>
     </main>
+
     <script>
+      function agregar(valor) {
+        let pantalla = document.getElementById("pantalla");
+        pantalla.value += valor;
+      }
+
+      function limpiar() {
+        document.getElementById("pantalla").value = "";
+      }
+
+      function borrar() {
+        let pantalla = document.getElementById("pantalla");
+        pantalla.value = pantalla.value.slice(0, -1);
+      }
+
       function calcular() {
-        let num1 = parseFloat(document.getElementById("num1").value);
-        let num2 = parseFloat(document.getElementById("num2").value);
-
-        if (isNaN(num1) || isNaN(num2)) {
-          document.getElementById("resultado").innerHTML =
-            "ingresa ambos numeros";
-          return;
+        let pantalla = document.getElementById("pantalla");
+        try {
+          pantalla.value = eval(pantalla.value);
+        } catch {
+          pantalla.value = "Error";
         }
-
-        let suma = num1 + num2;
-        let resta = num1 - num2;
-        let multiplicacion = num1 * num2;
-        let division =
-          num2 !== 0 ? num1 / num2 : "no se puede dividir por 0 mens@";
-
-        document.getElementById("resultado").innerHTML =
-          "suma: " +
-          suma +
-          "<br>" +
-          "resta: " +
-          resta +
-          "<br>" +
-          "multiplicacion: " +
-          multiplicacion +
-          "<br>" +
-          "division; " +
-          division;
       }
     </script>
     <footer>
